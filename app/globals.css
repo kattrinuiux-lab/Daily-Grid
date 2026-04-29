@@ -20,10 +20,31 @@
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+    /* Stop horizontal rubber-band from propagating up the page (iOS Safari).
+       Without this, a horizontally-scrolling descendant — or the keyboard
+       opening — can push the body sideways. */
+    overscroll-behavior-x: none;
+    /* Allow vertical pan only at the document level. Keyboard-open horizontal
+       drift is largely caused by browser-default touch panning interpreting
+       layout shifts as a horizontal gesture. */
+    touch-action: pan-y;
   }
 
   /* Belt-and-suspenders: catch any positioned descendant that might escape */
   body { position: relative; }
+
+  /* iOS Safari zooms the page when an input/textarea is focused and its
+     font-size is below 16px. That zoom is what causes the "horizontally
+     shifted / wider than viewport" effect when the keyboard opens.
+     Force 16px on all form fields on mobile only — Tailwind text-* classes
+     can override on md+ for tighter desktop typography. */
+  @media (max-width: 767px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
 
   /* Prevent white flash on iOS/Android overscroll */
   html {

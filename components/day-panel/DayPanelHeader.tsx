@@ -22,7 +22,7 @@ export default function DayPanelHeader({ dateStr, onClose }: DayPanelHeaderProps
   const monthName = MONTH_NAMES[date.getMonth()]
 
   return (
-    <div className="flex items-start justify-between px-4 md:px-6 pt-5 md:pt-7 pb-4 md:pb-6 flex-shrink-0">
+    <div className="flex items-start justify-between gap-3 w-full max-w-full min-w-0 box-border px-4 md:px-6 pt-5 md:pt-7 pb-4 md:pb-6 flex-shrink-0">
 
       {/* ── Date block ─────────────────────────────────────────────────────── */}
       <div>

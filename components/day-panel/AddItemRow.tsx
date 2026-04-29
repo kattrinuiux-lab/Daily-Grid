@@ -59,7 +59,7 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
 
   if (activeType) {
     return (
-      <div className="flex flex-col gap-3 w-full max-w-full min-w-0 box-border">
+      <div className="flex flex-col gap-3 w-full max-w-full min-w-0 box-border overflow-hidden">
 
         {/* Type switcher */}
         <div className="flex gap-4">
@@ -96,7 +96,7 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
             onKeyDown={handleKeyDown}
             placeholder="Write a note…"
             rows={3}
-            className="w-full max-w-full min-w-0 box-border block text-sm text-text-primary placeholder:text-text-muted
+            className="w-full max-w-full min-w-0 box-border block text-base md:text-sm text-text-primary placeholder:text-text-muted
                        border border-border-default rounded-md px-3 py-2.5
                        resize-none leading-relaxed bg-surface
                        focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent/20
@@ -110,7 +110,7 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Item text…"
-            className="w-full max-w-full min-w-0 box-border block text-sm text-text-primary placeholder:text-text-muted
+            className="w-full max-w-full min-w-0 box-border block text-base md:text-sm text-text-primary placeholder:text-text-muted
                        border border-border-default rounded-md px-3 py-2.5
                        bg-surface
                        focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent/20

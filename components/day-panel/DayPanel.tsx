@@ -79,8 +79,10 @@ export default function DayPanel({
         {/* Header */}
         <DayPanelHeader dateStr={dateStr} onClose={onClose} />
 
-        {/* Scrollable item list */}
-        <div className="flex-1 overflow-y-auto px-4 md:px-6 py-4 md:py-5">
+        {/* Scrollable item list — uses 100% (relative to sheet), not viewport units */}
+        <div className="flex-1 w-full max-w-full min-w-0 box-border
+                        overflow-y-auto overflow-x-hidden
+                        px-4 md:px-6 py-4 md:py-5">
           <ItemList
             items={items}
             onToggle={(itemId, currentState) => onToggleItem(dateStr, itemId, currentState)}
@@ -88,8 +90,9 @@ export default function DayPanel({
           />
         </div>
 
-        {/* Add item — always visible at the bottom */}
-        <div className="w-full max-w-full min-w-0 box-border
+        {/* Add item — always visible at the bottom. Width is 100% of sheet,
+            not viewport, so iOS keyboard-open viewport changes can't drift it. */}
+        <div className="w-full max-w-full min-w-0 box-border overflow-hidden
                         px-4 md:px-6 py-4 md:py-5 border-t border-border-subtle flex-shrink-0
                         pb-[max(1rem,env(safe-area-inset-bottom))]">
           <AddItemRow
