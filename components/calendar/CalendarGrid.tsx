@@ -32,7 +32,7 @@ export default function CalendarGrid({
     // Outer container fills whatever space is left after the side panel.
     // border-l + border-t: the grid's left and top border.
     // The cells themselves carry border-r + border-b, forming the full grid.
-    <div className="flex flex-col flex-1 min-w-0 border-l border-t border-border-subtle">
+    <div className="flex flex-col flex-1 min-w-0 w-full max-w-full border-l border-t border-border-subtle">
       <CalendarHeader />
 
       {/*

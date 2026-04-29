@@ -211,7 +211,7 @@ export default function CalendarPage() {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col h-screen bg-page-depth overflow-hidden">
+    <div className="flex flex-col h-screen w-full max-w-full bg-page-depth overflow-x-hidden overflow-y-hidden">
 
       <TopBar
         year={year}
@@ -221,7 +221,7 @@ export default function CalendarPage() {
         onToday={handleToday}
       />
 
-      <main className="flex flex-1 overflow-hidden px-3 py-3 md:px-8 md:py-6">
+      <main className="flex flex-1 min-w-0 overflow-hidden px-3 py-3 md:px-8 md:py-6">
         {loading ? (
           // Full-page loading state
           <div className="flex-1 flex items-center justify-center">

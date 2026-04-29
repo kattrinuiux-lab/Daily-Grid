@@ -29,28 +29,29 @@ export default function TopBar({
   onToday,
 }: TopBarProps) {
   return (
-    <header className="h-topbar-mob md:h-topbar border-b border-border-subtle flex items-center justify-between px-4 md:px-8 flex-shrink-0 bg-surface">
+    <header className="h-topbar-mob md:h-topbar w-full max-w-full border-b border-border-subtle flex items-center justify-between gap-2 px-3 md:px-8 flex-shrink-0 bg-surface overflow-hidden">
 
       {/* ── Brand ──────────────────────────────────────────────────────────── */}
-      <div className="flex items-center gap-2 select-none">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="text-text-primary">
+      {/* Wordmark hides below sm so the controls always fit on iPhone SE (320px) */}
+      <div className="flex items-center gap-2 select-none flex-shrink-0 min-w-0">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="text-text-primary flex-shrink-0">
           <rect x="1"  y="1"  width="8" height="8" rx="1.5" fill="currentColor" />
           <rect x="11" y="1"  width="8" height="8" rx="1.5" fill="currentColor" fillOpacity="0.35" />
           <rect x="1"  y="11" width="8" height="8" rx="1.5" fill="currentColor" fillOpacity="0.35" />
           <rect x="11" y="11" width="8" height="8" rx="1.5" fill="currentColor" fillOpacity="0.15" />
         </svg>
-        <span className="text-sm font-semibold text-text-primary tracking-tight">Daily Grid</span>
+        <span className="hidden sm:inline text-sm font-semibold text-text-primary tracking-tight truncate">Daily Grid</span>
       </div>
 
       {/* ── Controls (right side) ───────────────────────────────────────────── */}
-      <div className="flex items-center gap-2 md:gap-5">
+      <div className="flex items-center gap-1.5 md:gap-5 flex-shrink min-w-0">
 
         {/* Month navigation */}
-        <div className="flex items-center gap-0.5 md:gap-1">
+        <div className="flex items-center gap-0.5 md:gap-1 flex-shrink-0">
           <button
             onClick={onPrevMonth}
             aria-label="Previous month"
-            className="w-9 h-9 md:w-7 md:h-7 flex items-center justify-center rounded text-text-muted
+            className="w-9 h-9 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded text-text-muted
                        hover:bg-hover hover:text-text-secondary transition-colors duration-150 ease-out
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-accent"
           >
@@ -60,14 +61,14 @@ export default function TopBar({
             </svg>
           </button>
 
-          <span className="text-sm font-medium text-text-primary w-[112px] md:w-[148px] text-center tabular-nums select-none">
+          <span className="text-[13px] md:text-sm font-medium text-text-primary w-[92px] md:w-[148px] text-center tabular-nums select-none">
             {MONTH_NAMES[month]} {year}
           </span>
 
           <button
             onClick={onNextMonth}
             aria-label="Next month"
-            className="w-9 h-9 md:w-7 md:h-7 flex items-center justify-center rounded text-text-muted
+            className="w-9 h-9 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded text-text-muted
                        hover:bg-hover hover:text-text-secondary transition-colors duration-150 ease-out
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-accent"
           >
@@ -84,8 +85,8 @@ export default function TopBar({
         {/* Today */}
         <button
           onClick={onToday}
-          className="h-9 md:h-7 px-3 text-xs font-medium text-text-secondary
-                     border border-border-default rounded
+          className="h-9 md:h-7 px-2.5 md:px-3 text-xs font-medium text-text-secondary
+                     border border-border-default rounded flex-shrink-0
                      hover:bg-hover hover:text-text-primary
                      transition-colors duration-150 ease-out
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-accent"

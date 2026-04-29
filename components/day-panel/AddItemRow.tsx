@@ -96,11 +96,11 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
             onKeyDown={handleKeyDown}
             placeholder="Write a note…"
             rows={3}
-            className="w-full text-sm text-text-primary placeholder:text-text-muted
+            className="w-full max-w-full block text-sm text-text-primary placeholder:text-text-muted
                        border border-border-default rounded-md px-3 py-2.5
                        resize-none leading-relaxed bg-surface
                        focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent/20
-                       transition-colors"
+                       transition-colors duration-150 ease-out"
           />
         ) : (
           <input
@@ -110,16 +110,17 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Item text…"
-            className="w-full text-sm text-text-primary placeholder:text-text-muted
+            className="w-full max-w-full block text-sm text-text-primary placeholder:text-text-muted
                        border border-border-default rounded-md px-3 py-2.5
                        bg-surface
                        focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent/20
-                       transition-colors"
+                       transition-colors duration-150 ease-out"
           />
         )}
 
-        {/* Actions */}
-        <div className="flex items-center justify-end gap-3">
+        {/* Actions — flex-wrap allows the buttons to drop to a second line if the
+            container is ever too narrow (defensive for very small viewports). */}
+        <div className="flex flex-wrap items-center justify-end gap-3 min-w-0">
           <button
             onClick={handleCancel}
             className="text-xs text-text-muted hover:text-text-secondary transition-colors

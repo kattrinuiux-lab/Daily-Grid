@@ -54,22 +54,20 @@ export default function DayPanel({
         aria-hidden="true"
       />
 
-      {/* ── Panel ──────────────────────────────────────────────────────────── */}
+      {/* ── Panel ──────────────────────────────────────────────────────────────
+          Mobile: fixed bottom sheet, full viewport width (inset-x-0 = left:0 right:0).
+          Tablet+: inline side panel — 360px / 420px, lives in the layout flex row.
+      */}
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={`Day details for ${dateStr}`}
-        className="
-          /* Mobile: fixed bottom sheet */
-          fixed inset-x-0 bottom-0 z-50 max-h-[88vh] rounded-t-lg
-          border-t border-border-subtle
-          /* Tablet+: inline side panel */
-          md:relative md:inset-auto md:max-h-none md:rounded-none md:z-auto
-          md:w-[360px] lg:w-[420px] md:flex-shrink-0 md:h-full
-          md:border-t-0 md:border-l
-          /* Common */
-          flex flex-col bg-surface overflow-hidden
-        "
+        className="fixed inset-x-0 bottom-0 z-50 w-full max-w-full max-h-[88vh] rounded-t-lg
+                   border-t border-border-subtle
+                   md:relative md:inset-auto md:w-[360px] lg:w-[420px] md:max-w-none
+                   md:max-h-none md:rounded-none md:z-auto md:flex-shrink-0 md:h-full
+                   md:border-t-0 md:border-l
+                   flex flex-col bg-surface overflow-hidden"
       >
         {/* Drag handle (mobile visual cue only) */}
         <div className="md:hidden flex justify-center pt-2 pb-1 flex-shrink-0">
