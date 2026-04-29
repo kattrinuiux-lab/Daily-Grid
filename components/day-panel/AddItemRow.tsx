@@ -59,7 +59,7 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
 
   if (activeType) {
     return (
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 w-full max-w-full min-w-0 box-border">
 
         {/* Type switcher */}
         <div className="flex gap-4">
@@ -96,7 +96,7 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
             onKeyDown={handleKeyDown}
             placeholder="Write a note…"
             rows={3}
-            className="w-full max-w-full block text-sm text-text-primary placeholder:text-text-muted
+            className="w-full max-w-full min-w-0 box-border block text-sm text-text-primary placeholder:text-text-muted
                        border border-border-default rounded-md px-3 py-2.5
                        resize-none leading-relaxed bg-surface
                        focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent/20
@@ -110,7 +110,7 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Item text…"
-            className="w-full max-w-full block text-sm text-text-primary placeholder:text-text-muted
+            className="w-full max-w-full min-w-0 box-border block text-sm text-text-primary placeholder:text-text-muted
                        border border-border-default rounded-md px-3 py-2.5
                        bg-surface
                        focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent/20
@@ -118,24 +118,30 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
           />
         )}
 
-        {/* Actions — flex-wrap allows the buttons to drop to a second line if the
-            container is ever too narrow (defensive for very small viewports). */}
-        <div className="flex flex-wrap items-center justify-end gap-3 min-w-0">
+        {/* Actions
+            Mobile (<md): stacked vertically, each button is w-full so nothing can
+              be cut off by a narrow viewport. Add appears on top (primary action,
+              stays visible above keyboard); Cancel below.
+            Desktop (≥md): horizontal row, right-aligned, intrinsic widths. */}
+        <div className="flex flex-col-reverse md:flex-row md:items-center md:justify-end
+                        gap-2 md:gap-3 w-full max-w-full min-w-0 box-border">
           <button
             onClick={handleCancel}
-            className="text-xs text-text-muted hover:text-text-secondary transition-colors
-                       min-h-touch md:min-h-0 px-2
-                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-accent rounded"
+            className="w-full md:w-auto text-xs text-text-muted hover:text-text-secondary
+                       min-h-touch md:min-h-0 md:px-2
+                       border border-border-default md:border-0 rounded-md md:rounded
+                       transition-colors duration-150 ease-out
+                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-accent"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={loading || !value.trim()}
-            className="text-xs font-medium bg-accent text-text-on-accent
-                       px-4 md:px-3 h-touch md:h-8 rounded-md
+            className="w-full md:w-auto text-xs font-medium bg-accent text-text-on-accent
+                       md:px-3 h-touch md:h-8 rounded-md
                        hover:bg-accent-hover disabled:opacity-30
-                       transition-colors
+                       transition-colors duration-150 ease-out
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-accent"
           >
             {loading ? 'Adding…' : 'Add'}
@@ -150,7 +156,7 @@ export default function AddItemRow({ onAdd }: AddItemRowProps) {
   return (
     <button
       onClick={() => setActiveType('note')}
-      className="w-full text-xs font-medium text-accent
+      className="w-full max-w-full min-w-0 box-border text-xs font-medium text-accent
                  border border-accent rounded-md
                  min-h-touch md:min-h-0 md:py-2 px-3 text-center md:text-left
                  hover:bg-accent-soft transition-colors duration-150 ease-out

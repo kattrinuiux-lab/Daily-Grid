@@ -62,12 +62,14 @@ export default function DayPanel({
         role="dialog"
         aria-modal="true"
         aria-label={`Day details for ${dateStr}`}
-        className="fixed inset-x-0 bottom-0 z-50 w-full max-w-full max-h-[88vh] rounded-t-lg
-                   border-t border-border-subtle
-                   md:relative md:inset-auto md:w-[360px] lg:w-[420px] md:max-w-none
-                   md:max-h-none md:rounded-none md:z-auto md:flex-shrink-0 md:h-full
+        className="fixed left-0 right-0 bottom-0 z-50
+                   w-[100dvw] max-w-[100dvw] box-border max-h-[88dvh] rounded-t-lg
+                   border-t border-border-subtle overflow-x-hidden overflow-y-hidden
+                   md:relative md:left-auto md:right-auto md:bottom-auto
+                   md:w-[360px] lg:w-[420px] md:max-w-none md:max-h-none md:rounded-none md:z-auto
+                   md:flex-shrink-0 md:h-full
                    md:border-t-0 md:border-l
-                   flex flex-col bg-surface overflow-hidden"
+                   flex flex-col bg-surface"
       >
         {/* Drag handle (mobile visual cue only) */}
         <div className="md:hidden flex justify-center pt-2 pb-1 flex-shrink-0">
@@ -87,7 +89,8 @@ export default function DayPanel({
         </div>
 
         {/* Add item — always visible at the bottom */}
-        <div className="px-4 md:px-6 py-4 md:py-5 border-t border-border-subtle flex-shrink-0
+        <div className="w-full max-w-full min-w-0 box-border
+                        px-4 md:px-6 py-4 md:py-5 border-t border-border-subtle flex-shrink-0
                         pb-[max(1rem,env(safe-area-inset-bottom))]">
           <AddItemRow
             onAdd={(type, content) => onAddItem(dateStr, type, content)}
