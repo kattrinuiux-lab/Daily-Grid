@@ -1,0 +1,55 @@
+/* app/globals.css
+   Three responsibilities:
+   1. Load Tailwind layers
+   2. Set html/body to full height so the calendar can fill the viewport
+   3. Enable tabular numerals globally — date numbers align cleanly in cells
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Full-height layout — the calendar needs to fill the screen */
+  html,
+  body {
+    height: 100%;
+  }
+
+  /* Prevent white flash on iOS/Android overscroll */
+  html {
+    background-color: #0A0A0A;
+    color-scheme: dark;
+  }
+  body {
+    background-color: #0A0A0A;
+    overscroll-behavior-y: none;
+  }
+
+  /* Prevent extra margin/padding bleeding in from browser defaults */
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Tabular figures everywhere — date numbers in cells align perfectly */
+  body {
+    font-feature-settings: "tnum" 0; /* off by default */
+  }
+
+  /* Only apply tabular nums to elements that explicitly use .tabular-nums */
+  .tabular-nums {
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* Page background with subtle top-down depth.
+     A faint radial highlight near the top center prevents flat-black feel
+     and gives the chrome a sense of being "lit from above" — Linear-style. */
+  .bg-page-depth {
+    background-color: #0A0A0A;
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.035), transparent 60%);
+  }
+}
